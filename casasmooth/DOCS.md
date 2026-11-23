@@ -29,7 +29,7 @@ installation.
 
 3. Start the add-on. On first boot it will:
    - Sync static resource files to `/config/casasmooth/`
-   - Install the eight required Home Assistant add-ons via the
+   - Install the six required Home Assistant add-ons via the
      Supervisor API (see "Pre-installed Add-ons" below)
    - Generate casasmooth YAML / configuration files under
      `/config/casasmooth/locals/`

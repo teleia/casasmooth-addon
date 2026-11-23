@@ -1,5 +1,97 @@
 # Changelog
 
+## 2.0.148 - 2026-11-19
+
+- **Communautés énergétiques (RCP virtuel, CEL) : la coordination entre
+  bâtiments est dans l'app, éteinte.** La coordination qui permet à
+  plusieurs bâtiments, ou à plusieurs maisons, de partager leur énergie et
+  de faire leur décompte en commun ne tournait que sur un banc d'essai. Son
+  code est maintenant dans l'app. **Ce qui change :** rien sur votre box
+  tant qu'aucune communauté n'y est configurée : aucun processus ne démarre
+  et aucun port réseau ne s'ouvre. Sur la box d'un bâtiment ou d'une maison
+  membre, l'installateur pose la configuration depuis son poste, sur le
+  réseau local ; l'app lance alors la coordination et la relance si elle
+  s'arrête. Cette pose est refusée quand elle arrive par l'accès à distance,
+  et seul un compte administrateur peut la faire. Sur une box qui porte une
+  communauté, les sauvegardes emportent la clé du bâtiment et les décomptes
+  des mois clos, jamais les secrets de la communauté ni le journal de sa
+  réplique (après une restauration, l'installateur repose la configuration,
+  et la réplique se resynchronise chez ses pairs), et une remise d'usine ou
+  la préparation d'une image de clonage effacent la configuration de la
+  communauté. **Ce qui ne change
+  pas :** l'absorption du surplus par les bornes de recharge reste coupée,
+  et aucune communauté cliente n'est en service. **Ce qui reste :** les
+  échanges entre les bâtiments d'une communauté ne sont pas encore chiffrés,
+  et ses gestes d'exploitant ne sont pas encore signés : à n'ouvrir qu'entre
+  bâtiments d'un même réseau local de confiance, tant que cela n'est pas
+  fait.
+
+- **Nouvelles images de box : la machine modèle n'emporte plus ses
+  sauvegardes ni sa communauté.** La machine qui sert de modèle à une image
+  de box garde ses sauvegardes récentes (comptes, jetons) et, si elle en a
+  une, la configuration d'une communauté (secrets, clé du bâtiment) :
+  chaque clone les aurait reçues. **Ce qui change :** la fabrication d'une
+  image les efface et refuse l'image si l'une d'elles survit. **Ce qui
+  reste :** les box déjà préparées ne sont pas modifiées par cette version.
+
+- **Bibliothèques mises à jour.** Sept bibliothèques de l'app passent à leur
+  version suivante (numpy 2.5.5, SQLAlchemy 2.0.58, pydantic-settings
+  2.16.3, python-multipart 0.0.34, email-validator 2.4.0, annotated-doc
+  0.0.7, jsonata-python 0.7.2), et trois entrent dans la liste figée :
+  pysyncobj et PyNaCl, pour la communauté, et paho-mqtt, qui était déjà
+  installé sans version fixée. Aucun changement de fonction n'est attendu.
+
+- **Accès à distance : le jeton de support collé dans l'Administration dit
+  où il est.** Un jeton d'accès de longue durée collé dans le champ du
+  support se vide aussitôt, ce qui est voulu, mais rien ne disait où il
+  était passé : on le croyait perdu. **Ce qui change :** l'Administration et
+  le panneau d'accueil indiquent son état : aucun jeton, gardé sur la box
+  tant que le support n'est pas autorisé, en attente de la confirmation du
+  cloud, enregistré, ou refusé. Un collage tronqué ou entouré d'espaces est
+  refusé, et le champ le dit au lieu de le perdre en silence. **Ce qui ne
+  change pas :** le jeton n'est transmis au support que si vous l'avez
+  autorisé, et n'est jamais renvoyé. **Ce qui reste :** « enregistré »
+  n'apparaît que lorsque le cloud en accuse réception, d'habitude en moins
+  de cinq minutes ; un cloud plus ancien n'accuse rien, et l'état reste
+  « pas encore confirmé ».
+
+- **Assistant : il renvoie à la source la plus proche.** Pour une question
+  sur la compatibilité d'un appareil, l'assistant lit d'abord la boutique, la
+  FAQ et le blog de casasmooth, puis cherche sur le web, dont les inventaires
+  d'appareils Zigbee (Blakadder, Zigbee2MQTT) ; il cite sa source avec son
+  lien : la FAQ ou la page du site d'abord, le manuel ensuite, un site
+  externe en dernier. Le nom casasmooth dans une question n'empêche plus la
+  recherche d'un appareil, et des liens qui menaient à une page introuvable
+  (« Démarrer », la boutique) sont réparés. **Ce qui reste :** une partie
+  de ce lot est servie par le cloud casasmooth et n'arrive qu'à son
+  prochain déploiement.
+
+- **Application mobile : une section « Zone actuelle » sur l'Accueil.** Un
+  bloc repliable au-dessus des favoris dit dans quelle pièce vous êtes et
+  montre ses favoris. **Ce qui change :** la pièce est celle du capteur
+  Bluetooth de votre téléphone quand il est disponible (réservé aux comptes
+  Home Assistant) ; à défaut, la pièce occupée, puis celle du dernier
+  mouvement de la dernière minute. Un badge dit d'où vient l'information
+  (Bluetooth ou mouvement), un bouton l'actualise, et un message dit quand la
+  pièce n'a aucun favori. La pièce reste affichée une fois la fenêtre de
+  détection écoulée. **Ce qui ne change pas :** un compte temporaire ne voit
+  que le périmètre de son unité ; le mode kiosque, les invités et les
+  visiteurs anonymes n'ont pas ce bloc.
+
+- **Décomptes d'un immeuble : le plafond de l'art. 16 OEne se contrôle sur le
+  prix réellement payé.** Le décompte ne confrontait au plafond (le produit
+  standard du gestionnaire de réseau) que les tarifs saisis, qui ne sont que
+  des poids de répartition : un logement pouvait payer bien plus que ce
+  plafond au kWh sans que rien ne soit dit. **Ce qui change :** le décompte
+  signale, logement par logement et sur sa seule pièce, un prix payé au kWh
+  supérieur au plafond (avec une tolérance d'arrondi d'un centime et demi),
+  la liste de la gérance le reprend, et les communs ont leur propre réserve.
+  La pièce d'un locataire ne dit jamais le prix ni la consommation d'un
+  voisin. **Ce qui ne change pas :** aucun montant : plafonner, en laissant
+  l'excédent au bailleur, reste une décision à prendre. **Ce qui reste :**
+  pour un décompte au tarif moyen, le contrôle ne joue que si le plafond est
+  déclaré au registre du bâtiment.
+
 ## 2.0.147 - 2026-11-18
 
 - **Alertes de gaz : la phrase d'aide suit votre langue.** Après le message
