@@ -51,8 +51,8 @@
 # TCP, et le kiosk n'écoute rien. C'est le réglage Supervisor par
 # installation (`/addons/<slug>/options`, `watchdog: true`, posé par
 # cs_provision_kiosk.py comme pour Music Assistant) qui relance le conteneur
-# quand cage/chromium — son PID 1 — meurt, au lieu de laisser le mur noir
-# jusqu'au prochain cs_update.
+# quand cage/chromium meurt (entrypoint.sh sort alors avec son code), au lieu
+# de laisser le mur noir jusqu'au prochain cs_update.
 #
 # `apparmor: false` : c'est ce qui a permis de sortir du blocage VT initial,
 # avant qu'on isole `SEATD_VTBOUND=0` comme la vraie cause (voir
@@ -64,7 +64,7 @@ url: "https://github.com/teleia/casasmooth-addon"
 slug: kiosk
 # Substitué par `build_addon.yml` (job sync-addon-repo) à chaque release —
 # jamais bumpé ici : ce gabarit suit le VERSION du dépôt casasmooth.
-version: "2.0.148"
+version: "2.0.149"
 image: "ghcr.io/teleia/casasmooth-kiosk-{arch}"
 arch:
   - amd64

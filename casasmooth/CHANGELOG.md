@@ -1,5 +1,305 @@
 # Changelog
 
+## 2.0.149 - 2026-12-14
+
+- **Vos données : les rapports et les conseils se calculent sur la box,
+  sans modèle de langage.** Les rapports du mois, les recommandations par
+  pièce et le bilan de sécurité passaient en partie par un modèle de
+  langage, et la box envoyait au cloud des habitudes du foyer (gestes,
+  créneaux, heures les plus fréquentes) que rien ne lisait. **Ce qui
+  change :** ces rapports et ces recommandations sont calculés sur la box,
+  par des règles, dans les cinq langues. Les habitudes du foyer ne partent
+  plus au cloud et n'entrent plus dans les consignes de l'assistant ; le
+  rapport du mois n'envoie plus au cloud son résumé par pièce. Le rapport
+  santé à la demande est retiré. L'archive qui gardait quatre ans de
+  l'activité heure par heure de chaque lampe, détecteur, porte et serrure
+  n'est plus écrite, et ses fichiers de plus de 92 jours sont effacés après
+  la mise à jour. **Ce qui ne change pas :** l'assistant et la voix se
+  servent toujours d'un modèle de langage pour vous répondre.
+
+- **Le rythme du foyer : la box apprend, si vous le voulez, et garde tout
+  chez elle.** Avec la Télémétrie standard, un onglet « Ce que casasmooth a
+  appris » du tableau de bord casasmooth, juste avant Administration, dit
+  ce qui serait gardé, combien de temps et où, et porte un interrupteur,
+  éteint d'office. Il range ce qui attend une décision par pièce, chaque
+  bouton porte sa pièce, et un geste refusé revient en notification qui
+  dit pourquoi. **Ce qui change :** allumé, il laisse
+  la box apprendre le rythme de la maison pièce par pièce (lever, coucher,
+  absences). La page signale les détecteurs mal placés ou masqués, avec ce
+  qu'ils ont vu, et propose pour chaque pièce un délai d'extinction de la
+  lumière mesuré sur votre usage : rien ne s'applique sans votre accord, et
+  « revenir » remet le réglage d'avant. Vous pouvez dire combien de
+  personnes vivent dans la maison ; à deux ou plus, l'alerte « à la maison
+  mais aucun mouvement » se tait, et la surveillance d'immobilité du suivi
+  Bien-être suit les heures de sommeil que vous avez acceptées au lieu de
+  7 h à 22 h. Les détecteurs d'anomalies qui jugent la vie de la maison
+  (présence sans activité, durée ou heure inhabituelle, routine manquée)
+  attendent désormais cet accord, ou le suivi Bien-être : sans l'un ni
+  l'autre, ils se taisent. Avec l'un d'eux, ils jugent sur quatre semaines
+  d'un journal de l'activité des lampes, prises et lecteurs, gardé 92 jours.
+  **Ce qui ne change pas :** rien de ce qui est appris ne quitte la box, ni
+  vers le cloud, ni vers les proches, ni vers l'assistant, ni dans les
+  sauvegardes ; « Effacer ce que casasmooth a appris » efface tout. Le
+  détecteur d'un appareil d'énergie que plus rien ne pilote ne demande
+  aucun accord.
+
+- **Changement d'occupant : les coordonnées de l'occupant parti sont
+  effacées.** Éteint, le suivi Bien-être gardait les proches de l'occupant
+  parti : le rallumer les aurait prévenus, et l'alarme prévenait encore ses
+  numéros. **Ce qui change :** au changement d'occupant, la box efface le
+  prénom et les numéros et adresses des proches du suivi Bien-être, les
+  numéros SMS de l'alarme et des anomalies, et les prénoms que l'alarme
+  reconnaît, avec leur historique ; la copie de la carte Bien-être gardée
+  au cloud est effacée aussi. Les habitudes apprises (gestes, chronologie
+  des lampes, compteurs d'activité) partent avec l'occupant. **Ce qui ne
+  change pas :** le numéro du propriétaire reste, et une alarme sans
+  numéro prévient son mobile.
+
+- **Suivi Bien-être et proches.** **Ce qui change :** avec Proches
+  (amélioré), le message du dimanche aux proches peut porter une ligne de
+  tendance (« Par rapport aux 4 semaines d'avant : lever environ 50 min
+  plus tard ») sur l'heure du lever, les heures avec du mouvement et les
+  sorties, jamais sur le sommeil. Elle est à allumer, ne part qu'après
+  28 jours de journal, jamais dans une maison qui semble compter plusieurs
+  personnes, et seulement par les canaux de la box. Les six alertes
+  ordinaires aux proches finissent par « Ce n'est pas un appel d'urgence.
+  Urgence vitale : 144. », ce qui ajoute souvent un segment au SMS. La page
+  du rythme dit « une personne immobile » au lieu d'« immobile ou tombée ».
+  Le Monitor ne surveille plus les mesures du corps (pouls, tension,
+  glycémie, pas, sommeil du téléphone) : elles n'y ont plus de tuile ni
+  d'aide d'alerte, et les seuils déjà réglés sur elles disparaissent à la
+  prochaine génération. **Ce qui ne change pas :** la vue Santé.
+
+- **Éclairage : la lumière douce de nuit est posée d'office.** Quand un
+  détecteur de présence arrivait dans une pièce, la box allumait
+  l'éclairage sur présence, mais la luminosité de nuit restait à 0 % : la
+  nuit, rien ne s'allumait. **Ce qui change :** avec l'Éclairage amélioré,
+  la box pose la luminosité de nuit de la table standard (chambre 5 %,
+  couloir 10 %, salle de bain et WC 15 %) quand la pièce a une lampe à
+  intensité variable, et le dit dans son message. **Ce qui ne change
+  pas :** un réglage déjà fait n'est jamais touché, même à 0 % ; une lampe
+  tout-ou-rien, ou une chambre dont le détecteur reste allumé pendant le
+  sommeil (radar), n'en reçoit pas ; les pièces déjà équipées ne sont pas
+  modifiées par la mise à jour.
+
+- **Éclairage : un capteur de vibration peut allumer la pièce.** **Ce qui
+  change :** avec l'Éclairage amélioré, dans une pièce éclairée qui a un
+  capteur de vibration, un interrupteur « Inclure les capteurs de
+  vibration », éteint d'office,
+  laisse ce capteur allumer la lumière, avec les règles du mouvement :
+  délais par période, minuterie et extinction. **Ce qui ne change pas :**
+  la vibration ne compte toujours pas comme une présence pour le
+  chauffage, l'alarme, la simulation de présence ni le lux minimum.
+
+- **Conteneurs et bennes : la date « pleine » et les alertes.** **Ce qui
+  change :** pour chaque conteneur, la box prévoit quand il sera plein,
+  d'après les mesures depuis le dernier vidage et, s'ils sont déclarés, ses
+  jours et heures d'ouverture ; sans assez de mesures, la date reste
+  inconnue. La vue Conteneurs affiche cette date, le rythme de remplissage
+  et quatre alertes : enlèvement à commander, tas à répartir, mauvais tri,
+  mesure manquante ; elles s'affichent dans la vue, sans notification. Un
+  conteneur peut aussi recevoir son remplissage d'un appareil `<id>-fill`,
+  sans calibrage : c'est la source prévue pour un contrôle par photo de
+  casasmooth, qui n'est pas encore ouvert. Le calibrage d'un capteur de
+  distance n'est plus prérempli pour un conteneur neuf. **Ce qui ne change
+  pas :** un conteneur mesuré par un capteur de distance garde son
+  calibrage, et reçoit lui aussi la prévision.
+
+- **Chauffage : un ventilateur suit la chaleur de la pièce, même branché
+  sur une prise.** **Ce qui change :** au-dessus de la consigne de froid de
+  la pièce (plus l'hystérésis), le ventilateur part ; sous la consigne, il
+  s'arrête. Une pièce qui n'a qu'un ventilateur reçoit ses consignes par
+  période. Un relais ou une prise dont l'identifiant, ou le nom que vous lui
+  avez donné, commence par `fan_` ou `heater_` devient un ventilateur ou un
+  chauffage : l'automatisme de chauffage le commande, sa tuile n'a pas de
+  réglage de vitesse, et il sort du pilotage d'énergie des prises. **Ce qui
+  ne change pas :** un nom écrit en mots ne change la catégorie de rien.
+
+- **Détecteurs Ripple : hors de l'alarme, de la lumière et du chauffage.**
+  L'intégration Ripple crée des détecteurs de mouvement déduits de la radio
+  Zigbee ; une fluctuation radio pouvait allumer une lumière ou déclencher
+  l'alarme. **Ce qui change :** casasmooth les ignore. Pour reprendre le
+  détecteur d'une pièce, posez-lui le label `csx_motion_sensors`.
+
+- **Mise à jour de la nuit : les quirks ZHA des autres restent.** La mise à
+  jour retirait du dossier `custom_zha_quirks` tout fichier que casasmooth
+  ne livre pas : un quirk posé à la main, ou celui de Ripple, disparaissait
+  chaque nuit. **Ce qui change :** seuls les quirks que casasmooth y a posés
+  et ne livre plus sont retirés.
+
+- **Application : la taille du texte, et un démarrage plus rapide.** **Ce
+  qui change :** Réglages > Apparence propose une « Taille du texte » de
+  100, 125 ou 150 %, qui suit le compte, et le zoom du navigateur n'est plus
+  bloqué. Au démarrage, l'Accueil ne charge plus le moteur 3D, lit les
+  pièces une fois au lieu de trois et reçoit l'état de la maison par lots ;
+  la box envoie ses pages compressées. La « Zone actuelle » de l'Accueil
+  s'affiche ou se cache par un bouton, à droite du titre de la carte
+  « Favoris - zones préférées » de l'Aperçu et dans l'en-tête de l'Accueil
+  standard ; le choix suit le compte. **Ce qui ne change pas :** une app
+  d'avant fonctionne avec cette box, et l'inverse.
+
+- **Tablette murale : une page plus simple.** **Ce qui change :** sur une
+  tablette ouverte avec un jeton d'écran mural, la page tablette ne montre
+  plus Photos, Médias ni le pli « Présentation », et son texte se règle à
+  80, 100 ou 120 %. Partout dans l'app, le bouton du micro n'apparaît plus
+  quand le navigateur ne peut pas l'entendre (par exemple une page ouverte
+  en http sur le réseau local). « Figer », qui fixe la présentation de
+  l'app, vise aussi un écran mural : la tablette posée à demeure se règle
+  depuis le téléphone et relit son profil dans les 5 minutes. Arrêté par la
+  box (une mise à jour, un redémarrage), l'add-on de l'écran mural s'arrête
+  proprement et ne se marque plus « en erreur ». **Ce qui ne change pas :**
+  un écran mural sans page tablette garde tout.
+
+- **Administration : des tuiles d'une ligne, et une confirmation qui
+  tient.** **Ce qui change :** les gestes de « Ce que casasmooth a appris »
+  et d'Administration (sauvegarde, services, mise à jour, maintenance)
+  sont des tuiles d'une ligne ; les rapports à la demande
+  forment une liste, avec un bouton « Appuyer » ; le réveil par réseau
+  donne une ligne par ordinateur, nommée par sa pièce et son nom, avec un
+  bouton « Réveiller ». L'icône d'une tuile et l'appui long ne sautent plus
+  la confirmation : « Créer un jeton de simulation » et « Révoquer les
+  jetons de simulation » partaient sans elle, et l'appui long ouvrait la
+  fiche de l'entité, dont le bouton « Appuyer » lançait la remise à l'état
+  d'usine sans rien demander. **Ce qui ne change pas :** les gestes qui
+  détruisent gardent leur confirmation.
+
+- **Appareils hors ligne : les navigateurs de l'app ne comptent plus.**
+  Chaque navigateur qui ouvre l'app devient un appareil de Home Assistant,
+  et comptait parmi les appareils hors ligne une fois fermé. **Ce qui
+  change :** ces navigateurs sortent du compte des appareils hors ligne, de
+  son alerte et du rapport du lundi, et la box retire de Home Assistant
+  ceux qui ne se sont pas montrés depuis sept jours ; ceux qui existent
+  déjà partent donc environ une semaine après la mise à jour. **Ce qui ne
+  change pas :** le téléphone de l'app compagnon reste compté.
+
+- **Page Énergie : les niveaux Essentiel, Détaillé et Expert.** **Ce qui
+  change :** « Étendu » devient « Détaillé » et « Complet » devient
+  « Expert ». Les onglets « Appareils » et « Aller plus loin » ne paraissent
+  plus qu'au niveau Expert ; un lien direct les ouvre encore. La vue
+  Essentiel n'a plus de carte « Pour aller plus loin » et se charge plus
+  vite. Les règles des appareils se lisent mieux : des champs à la taille
+  du doigt, le sens d'une valeur 0 écrit en clair (« Désactivée », « 5 min
+  au minimum »), un point vert par règle active, une aide par règle, et
+  « ✓ Enregistré » une fois la valeur relue sur la box. **Ce qui ne change
+  pas :** les règles et leurs réglages.
+
+- **Prix de Swisspower : ceux du lendemain dès 17 h.** **Ce qui change :**
+  la box demande les prix du lendemain à partir de 17 h, l'heure de
+  publication que Swisspower a annoncée, et non plus dès 14 h, pour l'achat
+  comme pour l'injection : elle ne les réclame plus pour rien l'après-midi.
+
+- **Caméras : l'analyse d'image se fait d'abord en Suisse.** **Ce qui
+  change :** une image de caméra que casasmooth fait analyser part d'abord
+  chez Infomaniak, en Suisse, et chez OpenRouter seulement en repli,
+  réduite à 768 pixels ; elle n'entre jamais dans le journal d'audit. Une
+  réponse qui dit « personne » n'est plus lue comme une présence. La phrase
+  libre qui décrit une automatisation passe aussi d'abord par un service
+  suisse.
+
+- **Rapports du mois : dans votre langue, et les seules piles.** L'e-mail
+  « Recommandations du mois » pouvait porter le mois et la section par
+  pièce en anglais. **Ce qui change :** le mois, les fonctions, les
+  catégories et les packs s'écrivent dans la langue de la box. Le rapport de
+  maintenance ne juge que les piles des appareils, appareil par appareil :
+  plus de téléphone, de voiture ni de batterie de la maison parmi les piles
+  à changer, et « Rien à signaler » quand elles vont bien.
+
+- **Rapports du mois : les capteurs de la pièce, et un aperçu.** **Ce qui
+  change :** le confort d'une pièce se juge avec les seuls capteurs de
+  cette pièce, et la présence se compte en temps occupé. Une lumière
+  allumée d'une traite plus de douze heures et une pile muette depuis trois
+  jours y sont signalées, et les réglages de casasmooth ne sont plus
+  proposés comme des habitudes à automatiser. Avec la Télémétrie étendue,
+  deux boutons d'Administration envoient le rapport de télémétrie tout de
+  suite, ou en montrent l'aperçu sans l'envoyer.
+
+- **Décomptes d'un immeuble (RCP) : l'art. 16b OEne, le registre des
+  compteurs et les courbes du GRD.** **Ce qui change :** la gérance peut
+  déclarer au portail la méthode de prix du courant produit sur place : le
+  forfait (80 % du produit standard au plus) ou les coûts effectifs, avec,
+  si elle la déclare, la moitié de la différence. La pièce du logement
+  montre alors deux lignes, le courant du réseau (art. 16a) et le courant
+  solaire, avec sa base légale et son prix au kWh. Le récapitulatif de la gérance imprime le
+  registre de contrôle des compteurs de facturation (OIMepe art. 13) et ce
+  qui y manque ; la quittance d'un locataire ne montre que ses propres
+  compteurs. Le fichier du gestionnaire de réseau (SDAT-CH ou CSV) se
+  dépose au portail, et la box du bâtiment le tire ; le cloud le transporte
+  sans le lire et l'efface dans les 30 jours. **Ce qui ne change pas :**
+  sans déclaration, le décompte se fait comme avant. **Ce qui reste :** le
+  portail refuse de publier un décompte qui n'a pas appliqué la méthode
+  déclarée : un décompte calculé avant cette mise à jour se régénère. Les
+  deux méthodes sont neuves : relisez le premier décompte avant de le
+  publier.
+
+- **Décomptes d'un immeuble : le partage entre locataires, et seulement ce
+  que casasmooth mesure.** **Ce qui change :** quand un logement change de
+  locataire pendant la période, sa part se partage entre les baux ; le
+  chauffage suit les degrés-jours (SIA 384/2) quand tous les baux ont leurs
+  dates, et les jours sans bail vont au bailleur, sur une pièce non
+  attribuée. Le décompte ne porte plus d'acomptes ni de solde : il dit qu'il
+  ne contient que les frais d'énergie et d'eau répartis par casasmooth, et
+  la pièce demande la part entière ; la gérance retranche les acomptes dans
+  son propre envoi. Une pièce dont le montant a changé depuis son émission
+  n'a plus de code QR, et celle d'un décompte établi avant cette version,
+  qui affiche encore acomptes et solde, n'en a pas tant que sa période n'est
+  pas régénérée. **Ce qui reste :** relisez le premier décompte d'un
+  logement qui a changé de locataire avant de le publier.
+
+- **Étude de dimensionnement : un export des mesures de la box.** **Ce qui
+  change :** la box sert, par l'adresse `/api/ems/etude-export.csv`
+  (aucun bouton), ses mesures heure par heure, sur douze mois par défaut et
+  treize au plus : production solaire, achat, injection, batterie.
+  Rien n'est écrit ni envoyé au cloud. Une heure que la box n'a pas mesurée
+  prend la moyenne horaire des statistiques de Home Assistant, après une
+  comparaison avec les mesures de la box quand elles se recouvrent assez ;
+  le fichier dit depuis quand il les prend, et l'écart mesuré. Par défaut à
+  partir du 28.07.2026 : sur une box mise à jour plus tard, on
+  donne la date avec `stats_depuis`.
+
+- **Sécurité.** **Ce qui change :** les modèles 3D d'une maison, rangés
+  jusqu'ici dans un dossier que Home Assistant sert sans authentification,
+  passent dans un dossier privé à la mise à jour, et ne se lisent plus que
+  par l'app. Le secret qui ouvre une session vocale vit 60 secondes au lieu
+  de dix minutes. Le composant casasmooth et le script de redémarrage de
+  Frigate ne présentent plus le jeton de Home Assistant au Supervisor par
+  le réseau, ce que Home Assistant refusera à partir de la 2027.6 ; le
+  script passe par le canal que Home Assistant fournit depuis la 2026.12.
+  Le compte de maintenance de casasmooth peut désormais rester fermé et ne
+  s'ouvrir, à la demande du support, que pour une durée bornée ; ce mode
+  n'est encore activé sur aucune box.
+
+- **Bibliothèques mises à jour.** DOMPurify 3.5.0 et marked 18.3.0, qui
+  affichent les réponses de l'assistant ; ws 8.23.1 dans le pont Matter,
+  qui corrige un épuisement de la mémoire par un flot de pings. Aucun
+  changement de fonction n'est attendu.
+
+- **Loxone : l'intégration passe en 0.13.0.** **Ce qui change :** la
+  nouvelle version de l'intégration Loxone, avec son client embarqué. La box
+  ne garde plus le mot de passe du Miniserver, seulement un jeton valable
+  quelques jours, qu'elle renouvelle tant qu'elle est connectée : une box
+  restée hors ligne plus longtemps devra être reconnectée au Miniserver. De
+  nouvelles entités arrivent, actives : la Wallbox Gen 2 (elle commande la
+  charge d'un véhicule), le gestionnaire de charge, l'Intercom (sonnerie,
+  muet, réponse vocale), le centre de messages, et la mise en ventilation
+  d'une fenêtre motorisée ; une consigne absolue jusqu'à 168 h est en
+  option. Les sorties de l'Intercom qui ouvrent une porte arrivent
+  désactivées. **Ce qui ne change pas :** une installation existante n'a
+  rien à saisir de nouveau.
+
+- **Deux pages livrées éteintes : la résidence et le parc solaire.** Une
+  page de l'app montre la maison en 3D, avec ses lumières, son énergie et
+  un assistant vocal, et demande une clé d'accès (passkey) pour ouvrir une
+  serrure ou désarmer. Une autre, « Parc solaire », montre sur une carte une
+  flotte de centrales photovoltaïques, leurs flux d'énergie et d'argent en
+  temps réel et le grand livre de chacune. La maison en 3D suit le vrai
+  soleil de son lieu, au jour de l'année et à l'heure choisis ; sa cheminée
+  ne brûle qu'en hiver. Les pièces ouvertes sur celle où l'on se trouve
+  s'éclairent aussi, chaque appareil a une pastille avec sa valeur
+  principale (un clic pour sa fiche), et la vue d'énergie estime la journée
+  choisie : le solaire des toits, la maison, la batterie, ce que la journée
+  coûte et ce que l'année économise. **Ce qui change :** rien sur votre box : chacune
+  n'apparaît qu'à l'administrateur, et seulement une fois configurée.
+
 ## 2.0.148 - 2026-11-19
 
 - **Communautés énergétiques (RCP virtuel, CEL) : la coordination entre
